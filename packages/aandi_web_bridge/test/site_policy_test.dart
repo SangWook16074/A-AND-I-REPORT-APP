@@ -50,8 +50,12 @@ void main() {
       expect(detail.params, {'id': 'abc-123'});
     });
 
-    test('작성 화면은 블로그 목록으로 돌려보낸다', () {
-      expect(policy.resolve('/articles/write').redirectTo, '/articles');
+    test('작성/출간 화면은 Flutter 앱으로 넘긴다', () {
+      expect(policy.resolve('/articles/write').view, 'flutter');
+      expect(policy.resolve('/articles/confirm').view, 'flutter');
+    });
+
+    test('알 수 없는 블로그 하위 경로는 목록으로 돌려보낸다', () {
       expect(policy.resolve('/articles/a/b').redirectTo, '/articles');
     });
 

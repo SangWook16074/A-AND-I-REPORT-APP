@@ -75,10 +75,12 @@ class SitePolicy {
           title: '블로그 | A&I',
         );
       }
-      // 작성/출간 화면은 아직 이관 대상이 아니므로 목록으로 돌려보냅니다.
+      // 작성/출간 화면은 HTML로 이관되지 않았으므로 Flutter 앱으로 넘깁니다.
       if (segments.length == 2 &&
-          segments[1] != 'write' &&
-          segments[1] != 'confirm') {
+          (segments[1] == 'write' || segments[1] == 'confirm')) {
+        return const SiteRoute(view: 'flutter', menuId: 'blog', title: 'A&I');
+      }
+      if (segments.length == 2) {
         return SiteRoute(
           view: 'blogDetail',
           menuId: 'blog',

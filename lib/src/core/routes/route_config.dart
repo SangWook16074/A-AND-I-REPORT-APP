@@ -51,10 +51,12 @@ class _RiverpodRefreshNotifier extends ChangeNotifier {
 
 /// Flutter 앱이 렌더링하는 서비스 경로의 첫 세그먼트입니다.
 ///
-/// 홈/블로그 등 나머지 경로는 HTML UI(`web/app`)가 렌더링하므로,
+/// 블로그(`articles`)는 HTML UI와 디자인이 같으므로 Flutter가 이미 떠 있으면
+/// 그대로 Flutter에서 이어서 보여 줍니다(글쓰기/출간 확인 포함).
+/// 홈 등 나머지 경로는 HTML UI(`web/app`)가 렌더링하므로,
 /// 이 목록에 없는 경로로 이동하면 전체 페이지를 다시 불러와 HTML UI에 넘깁니다.
-/// `packages/aandi_web_bridge`의 `SitePolicy.flutterSegments`와 같게 유지합니다.
 const Set<String> _flutterSegments = <String>{
+  'articles',
   'sign-in',
   'activate',
   'my-account',
