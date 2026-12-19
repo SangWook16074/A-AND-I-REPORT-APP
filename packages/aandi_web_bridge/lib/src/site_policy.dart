@@ -12,7 +12,21 @@ class SitePolicy {
   static const List<SiteMenu> menus = <SiteMenu>[
     SiteMenu(id: 'home', label: '홈', path: '/'),
     SiteMenu(id: 'blog', label: '블로그', path: '/articles'),
+    SiteMenu(id: 'study', label: '스터디', path: '/course'),
   ];
+
+  /// Flutter 앱이 렌더링하는 서비스 경로의 첫 세그먼트입니다.
+  ///
+  /// 로그인/계정/학습 코스/과제(리포트)/강의자료는 HTML로 이관되지 않았으므로
+  /// HTML 셸이 Flutter 앱을 부팅해 화면을 넘깁니다.
+  static const Set<String> flutterSegments = <String>{
+    'sign-in',
+    'activate',
+    'my-account',
+    'course',
+    'report',
+    'materials',
+  };
 
   /// 진행 중인 UX/UI 디자이너 모집 공고입니다.
   ///
@@ -41,7 +55,8 @@ class SitePolicy {
 
   /// [path]를 화면 단위 라우트로 해석합니다.
   ///
-  /// 공개되지 않은 경로(과제, 강좌, 로그인 등)는 홈(`/`)으로 리다이렉트합니다.
+  /// 서비스 경로(과제, 강좌, 로그인 등)는 Flutter 앱([SiteRoute.flutter])으로 넘기고,
+  /// 그 외 알 수 없는 경로는 홈(`/`)으로 리다이렉트합니다.
   SiteRoute resolve(String path) {
     final segments = Uri.parse(path.isEmpty ? '/' : path)
         .pathSegments
@@ -72,6 +87,15 @@ class SitePolicy {
         );
       }
       return const SiteRoute.redirect('/articles');
+    }
+
+    if (flutterSegments.contains(segments.first)) {
+      final menuId = segments.first == 'sign-in' ||
+              segments.first == 'activate' ||
+              segments.first == 'my-account'
+          ? null
+          : 'study';
+      return SiteRoute(view: 'flutter', menuId: menuId, title: 'A&I');
     }
 
     return const SiteRoute.redirect('/');
@@ -181,6 +205,7 @@ class SiteRoute {
         params = const {},
         redirectTo = path;
 
+  /// 화면 식별자입니다. `flutter`면 HTML 셸이 Flutter 앱을 부팅합니다.
   final String? view;
   final String? menuId;
   final String? title;

@@ -511,6 +511,26 @@ async function renderBlogDetail(bridge, id, signal) {
   }
 }
 
+/* ───────── Flutter 서비스 (로그인/코스/과제) ───────── */
+
+let flutterBooted = false;
+
+/**
+ * HTML 셸을 걷어내고 Flutter 앱(flutter_bootstrap.js)을 부팅한다.
+ * 이후 내비게이션은 Flutter 라우터가 맡고, HTML 화면 경로로 가면 Flutter가 전체 새로고침한다.
+ */
+function bootFlutter() {
+  if (flutterBooted) return;
+  flutterBooted = true;
+  headerEl.remove();
+  viewEl.remove();
+  document.querySelector('[data-footer]')?.remove();
+  const script = document.createElement('script');
+  script.src = `/flutter_bootstrap.js?v=${Date.now()}`;
+  script.async = true;
+  document.body.appendChild(script);
+}
+
 /* ───────── Router ───────── */
 
 let controller = null;
@@ -523,6 +543,8 @@ const SCREEN_NAMES = {
 };
 
 function route(bridge) {
+  // Flutter가 부팅된 뒤에는 Flutter 라우터가 popstate를 처리한다.
+  if (flutterBooted) return;
   const resolved = bridge.site.resolve(location.pathname);
   if (resolved.redirectTo) {
     history.replaceState(null, '', resolved.redirectTo);
@@ -536,6 +558,10 @@ function route(bridge) {
   setMenuOpen(false);
   document.title = resolved.title;
   document.body.dataset.view = resolved.view;
+  if (resolved.view === 'flutter') {
+    bootFlutter();
+    return;
+  }
   window.scrollTo(0, 0);
 
   window.aandiAnalytics?.pageView(SCREEN_NAMES[resolved.view] ?? resolved.view);

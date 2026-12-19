@@ -33,8 +33,8 @@ void main() {
     });
   });
 
-  test('공개 메뉴는 홈과 블로그뿐이다', () {
-    expect(SitePolicy.menus.map((menu) => menu.id), ['home', 'blog']);
+  test('공개 메뉴는 홈, 블로그, 스터디다', () {
+    expect(SitePolicy.menus.map((menu) => menu.id), ['home', 'blog', 'study']);
   });
 
   group('resolve', () {
@@ -55,8 +55,24 @@ void main() {
       expect(policy.resolve('/articles/a/b').redirectTo, '/articles');
     });
 
-    test('비공개 서비스 경로는 홈으로 돌려보낸다', () {
-      for (final path in ['/course', '/report/1', '/sign-in', '/user']) {
+    test('서비스 경로는 Flutter 앱으로 넘긴다', () {
+      for (final path in [
+        '/course',
+        '/report',
+        '/report/1',
+        '/sign-in',
+        '/activate',
+        '/my-account',
+        '/materials/1',
+      ]) {
+        final route = policy.resolve(path);
+        expect(route.view, 'flutter', reason: path);
+        expect(route.redirectTo, isNull, reason: path);
+      }
+    });
+
+    test('알 수 없는 경로는 홈으로 돌려보낸다', () {
+      for (final path in ['/user', '/promotion', '/faq']) {
         expect(policy.resolve(path).redirectTo, '/', reason: path);
       }
     });

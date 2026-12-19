@@ -9,6 +9,5 @@ final studyDarkModeProvider = StateProvider<bool>((ref) => false);
 /// 진입을 차단하고 안내 메시지를 노출합니다.
 /// 추후 운영 설정/백엔드 플래그와 연동하기 위한 단일 진입점입니다.
 ///
-/// 현재는 4기 정규 교육과정 종료 안내를 위해 서버 응답과 무관하게
-/// 항상 비활성(`false`)으로 고정해 딤을 노출합니다.
-final courseServiceActiveProvider = StateProvider<bool>((ref) => false);
+/// 현재는 학습 코스 서비스를 다시 운영하므로 활성(`true`)입니다.
+final courseServiceActiveProvider = StateProvider<bool>((ref) => true);

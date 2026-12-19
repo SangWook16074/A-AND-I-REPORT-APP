@@ -49,6 +49,25 @@ class _RiverpodRefreshNotifier extends ChangeNotifier {
   }
 }
 
+/// Flutter 앱이 렌더링하는 서비스 경로의 첫 세그먼트입니다.
+///
+/// 홈/블로그 등 나머지 경로는 HTML UI(`web/app`)가 렌더링하므로,
+/// 이 목록에 없는 경로로 이동하면 전체 페이지를 다시 불러와 HTML UI에 넘깁니다.
+/// `packages/aandi_web_bridge`의 `SitePolicy.flutterSegments`와 같게 유지합니다.
+const Set<String> _flutterSegments = <String>{
+  'sign-in',
+  'activate',
+  'my-account',
+  'course',
+  'report',
+  'materials',
+};
+
+bool _isFlutterPath(Uri uri) {
+  final segments = uri.pathSegments.where((s) => s.isNotEmpty);
+  return segments.isNotEmpty && _flutterSegments.contains(segments.first);
+}
+
 @riverpod
 GoRouter goRouter(Ref ref) {
   final authState = ref.watch(authViewModelProvider);
@@ -63,6 +82,12 @@ GoRouter goRouter(Ref ref) {
       final isLoggedIn = status == AuthenticationStatus.authenticated;
       final isUnauthenticated = status == AuthenticationStatus.unauthenticated;
       final location = state.matchedLocation;
+
+      // 0. HTML UI가 담당하는 경로(홈/블로그 등)는 전체 새로고침으로 넘깁니다.
+      if (!_isFlutterPath(state.uri)) {
+        html.window.location.assign(state.uri.toString());
+        return null;
+      }
 
       // 1. 비로그인 상태인데 보호된 페이지로 접근하려 할 때
       if (isUnauthenticated &&

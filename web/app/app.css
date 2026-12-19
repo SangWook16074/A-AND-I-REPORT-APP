@@ -838,3 +838,12 @@ body[data-view='home'] .popup-menu__item:hover { background: rgb(255 255 255 / 0
   .growth .growth__head { opacity: 1; animation: none; }
   .promo-hero__scroll { opacity: 1; animation: none; }
 }
+
+/* Flutter 서비스 화면: Flutter 뷰가 화면 전체를 차지한다. */
+body[data-view='flutter'] {
+  margin: 0;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
+  background: #fff;
+}
