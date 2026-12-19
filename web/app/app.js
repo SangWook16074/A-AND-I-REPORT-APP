@@ -596,6 +596,12 @@ async function start() {
     const anchor = event.target.closest('a[data-link]');
     if (!anchor || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
+    // Flutter 화면은 별도 문서로 연다. 같은 문서에서 부팅하면 뒤로가기 시
+    // Flutter 라우터가 HTML 경로를 먼저 받아 예전 Flutter 화면이 잠깐 보인다.
+    if (bridge.site.resolve(anchor.getAttribute('href')).view === 'flutter') {
+      location.assign(anchor.getAttribute('href'));
+      return;
+    }
     if (anchor.getAttribute('href') !== location.pathname) {
       history.pushState(null, '', anchor.getAttribute('href'));
     }

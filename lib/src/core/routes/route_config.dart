@@ -85,9 +85,12 @@ GoRouter goRouter(Ref ref) {
       final isUnauthenticated = status == AuthenticationStatus.unauthenticated;
       final location = state.matchedLocation;
 
-      // 0. HTML UI가 담당하는 경로(홈/블로그 등)는 전체 새로고침으로 넘깁니다.
+      // 0. HTML UI가 담당하는 경로(홈 등)는 전체 새로고침으로 넘깁니다.
+      // 페이지가 바뀌기 전 예전 Flutter 화면이 잠깐 그려지지 않도록 먼저 숨기고,
+      // 히스토리에 중복 항목이 생기지 않도록 replace로 이동합니다.
       if (!_isFlutterPath(state.uri)) {
-        html.window.location.assign(state.uri.toString());
+        html.document.body?.style.visibility = 'hidden';
+        html.window.location.replace(state.uri.toString());
         return null;
       }
 
