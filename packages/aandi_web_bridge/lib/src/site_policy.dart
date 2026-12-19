@@ -13,6 +13,7 @@ class SitePolicy {
     SiteMenu(id: 'home', label: '홈', path: '/'),
     SiteMenu(id: 'blog', label: '블로그', path: '/articles'),
     SiteMenu(id: 'study', label: '스터디', path: '/course'),
+    SiteMenu(id: 'materials', label: '강의자료', path: '/materials'),
   ];
 
   /// Flutter 앱이 렌더링하는 서비스 경로의 첫 세그먼트입니다.
@@ -96,7 +97,9 @@ class SitePolicy {
               segments.first == 'activate' ||
               segments.first == 'my-account'
           ? null
-          : 'study';
+          : segments.first == 'materials'
+              ? 'materials'
+              : 'study';
       return SiteRoute(view: 'flutter', menuId: menuId, title: 'A&I');
     }
 

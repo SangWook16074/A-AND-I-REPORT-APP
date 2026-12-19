@@ -33,8 +33,11 @@ void main() {
     });
   });
 
-  test('공개 메뉴는 홈, 블로그, 스터디다', () {
-    expect(SitePolicy.menus.map((menu) => menu.id), ['home', 'blog', 'study']);
+  test('공개 메뉴는 홈, 블로그, 스터디, 강의자료다', () {
+    expect(
+      SitePolicy.menus.map((menu) => menu.id),
+      ['home', 'blog', 'study', 'materials'],
+    );
   });
 
   group('resolve', () {
